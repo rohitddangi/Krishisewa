@@ -242,6 +242,7 @@ input, textarea {
 .section {
   padding: var(--space-5xl) 0;
   position: relative;
+  overflow-x: hidden;
 }
 
 .section-header {
@@ -2403,6 +2404,7 @@ textarea.form-input {
   background: var(--footer-bg);
   color: var(--footer-text);
   padding: var(--space-4xl) 0 0;
+  overflow-x: hidden;
 }
 
 .footer-grid {
