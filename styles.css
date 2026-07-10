@@ -2403,44 +2403,78 @@ textarea.form-input {
 .footer {
   background: var(--footer-bg);
   color: var(--footer-text);
-  padding: var(--space-4xl) 0 0;
+  padding: var(--space-5xl) 0 var(--space-xl);
   overflow-x: hidden;
+  position: relative;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.15), transparent);
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: var(--space-2xl);
-  padding-bottom: var(--space-3xl);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: var(--space-4xl);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%) 1;
+}
+
+.footer-brand-logo-link {
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: var(--space-lg);
+  cursor: pointer;
 }
 
 .footer-brand-logo {
   display: flex;
   align-items: center;
   gap: var(--space-md);
-  margin-bottom: var(--space-lg);
 }
 
 .footer-logo-img {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
-  border: 2px solid rgba(212,160,23,0.3);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  border: 2px solid rgba(212,160,23,0.35);
+  transition: all var(--transition-base);
+  object-fit: cover;
 }
 
 .footer-brand-name {
   font-family: var(--font-heading);
   font-size: var(--fs-lg);
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-white);
+  letter-spacing: -0.01em;
+  transition: all var(--transition-base);
+}
+
+.footer-brand-logo-link:hover .footer-brand-name {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+.footer-brand-logo-link:hover .footer-logo-img {
+  border-color: var(--accent);
+  transform: rotate(15deg) scale(1.05);
+  box-shadow: var(--shadow-accent);
 }
 
 .footer-brand-desc {
   font-size: var(--fs-sm);
   line-height: 1.8;
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-xl);
   color: var(--footer-text);
+  max-width: 320px;
 }
 
 .footer-social {
@@ -2449,23 +2483,24 @@ textarea.form-input {
 }
 
 .footer-social-link {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.08);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--footer-text);
-  transition: all var(--transition-fast);
+  transition: all var(--transition-base);
 }
 
 .footer-social-link:hover {
-  background: var(--primary);
+  background: var(--gradient-primary);
   color: white;
   border-color: var(--primary);
-  transform: translateY(-2px);
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 8px 24px rgba(27,94,32,0.35);
 }
 
 .footer-heading {
@@ -2473,13 +2508,26 @@ textarea.form-input {
   font-size: var(--fs-md);
   font-weight: 700;
   color: var(--text-white);
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  letter-spacing: 0.02em;
+  position: relative;
+}
+
+.footer-heading::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 32px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: var(--radius-full);
 }
 
 .footer-links {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space-md);
 }
 
 .footer-link {
@@ -2493,7 +2541,7 @@ textarea.form-input {
 
 .footer-link:hover {
   color: var(--accent-light);
-  padding-left: 4px;
+  transform: translateX(4px);
 }
 
 .footer-contact-item {
@@ -2501,23 +2549,23 @@ textarea.form-input {
   gap: var(--space-sm);
   font-size: var(--fs-sm);
   color: var(--footer-text);
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
   align-items: flex-start;
 }
 
 .footer-contact-icon {
-  color: var(--primary-light);
-  margin-top: 2px;
+  color: var(--accent);
+  margin-top: 3px;
 }
 
 /* Footer bottom */
 .footer-bottom {
-  padding: var(--space-xl) 0;
+  padding-top: var(--space-2xl);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--space-md);
+  gap: var(--space-xl);
 }
 
 .footer-copyright {
@@ -2525,9 +2573,36 @@ textarea.form-input {
   color: var(--footer-text);
 }
 
-.footer-copyright span {
-  color: var(--text-white);
-  font-weight: 600;
+.footer-copyright-link {
+  font-weight: 700;
+  color: var(--accent-light);
+  display: inline-block;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-base);
+}
+
+.footer-copyright-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-base);
+}
+
+.footer-copyright-link:hover {
+  color: var(--accent);
+  transform: scale(1.03);
+}
+
+.footer-copyright-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .footer-developer {
@@ -2535,21 +2610,38 @@ textarea.form-input {
   color: var(--footer-text);
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-xs);
 }
 
-.footer-developer a {
-  color: var(--accent-light);
-  font-weight: 600;
-  transition: all var(--transition-fast);
+.developer-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-xs);
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  color: var(--text-white) !important;
+  font-weight: 600;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-left: 8px;
+  text-decoration: none !important;
+  cursor: pointer;
 }
 
-.footer-developer a:hover {
-  color: var(--accent);
-  text-decoration: underline;
+.developer-pill:hover {
+  background: var(--gradient-accent) !important;
+  color: #3E2723 !important;
+  border-color: var(--accent) !important;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: var(--shadow-accent);
+}
+
+.developer-icon {
+  width: 15px;
+  height: 15px;
 }
 
 /* ============================================================
