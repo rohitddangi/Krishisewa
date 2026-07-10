@@ -3,6 +3,10 @@
    Complete Redesign 2026 — JavaScript Interactivity
    ============================================================ */
 
+// Initialize Vercel Web Analytics
+import { inject } from '@vercel/analytics';
+inject();
+
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize Lucide Icons
   if (typeof lucide !== 'undefined') {
