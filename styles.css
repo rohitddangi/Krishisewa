@@ -155,6 +155,13 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
@@ -168,7 +175,6 @@ body {
   color: var(--text);
   background-color: var(--bg);
   background-image: var(--gradient-mesh);
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -179,7 +185,15 @@ body.no-scroll {
   height: 100vh;
 }
 
-img {
+main {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
   max-width: 100%;
   height: auto;
   display: block;
@@ -841,7 +855,7 @@ input, textarea {
   display: none;
   position: fixed;
   top: 0;
-  right: -100%;
+  right: -320px;
   width: 320px;
   max-width: 85vw;
   height: 100vh;
@@ -850,15 +864,19 @@ input, textarea {
   -webkit-backdrop-filter: var(--glass-blur);
   z-index: calc(var(--z-overlay) + 1);
   padding: var(--space-xl);
-  transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s ease;
   box-shadow: -8px 0 40px rgba(0,0,0,0.2);
   flex-direction: column;
   gap: var(--space-lg);
   border-left: 1px solid var(--glass-border);
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .mobile-menu.active {
   right: 0;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .mobile-menu-header {
@@ -2866,6 +2884,14 @@ textarea.form-input {
   .navbar-logo-img {
     width: 38px;
     height: 38px;
+  }
+
+  .navbar-logo {
+    max-width: calc(100% - 80px);
+  }
+
+  .navbar-inner {
+    padding: 0 var(--space-lg);
   }
 
   .navbar-brand-name {
